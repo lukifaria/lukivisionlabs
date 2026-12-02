@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Vision",
+  "version": "0.9.21",
+  "description": "SmartMacro v0.9.19: Parar forte e imediato com cancelamento do comando em curso, editor vinculado à SmartMacro ativa, proteção contra sessões ressuscitadas, pausa/retomada sem execução duplicada e auditoria funcional; preserva contêineres minimizáveis e coleta persistente. Desenvolvida por LukiFaria.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Browser Vision",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+        "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvKSubct8H5BzeptC0REUcIK3qrnYkdEbArseW3ZvwzcOhrZz1UP1FjjIDox92kDSpimb4rptUeX7Q/uh8LkxDmyKXGOfEyvFwBK30FzsIvxs/YGZyOH5L2qsAq1ApWOWigsoY+lng+V9tMTLCZAQCQennAigMpAx3EREYQMcc8corkdqT0+bTC/W0vkIVWb0DidDSIPxATJy1eRDJHUbVV59Idm7XfSqugobWTMWMo44yPura0i9S5QZFq6gTm/ZAoG1UulcMSjPfxflXorvricE2ClmP1UokmgcNFQ6d5LratZDHm6zhoHWsh8CUaxeHbE9YY6U6yb9d0giCv9ygwIDAQAB"
+}

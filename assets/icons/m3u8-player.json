@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "M3U8 Live Player",
+  "version": "1.3.2",
+  "description": "Player universal com fallback FFmpeg local para HLS/MPEG-TS, HLS sem extensão, mídia direta e RTMP/RTMPS; mantém YouTube/Googlevideo e segmentos modernos. Desenvolvida por LukiFaria.",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage",
+    "webRequest",
+    "declarativeNetRequestWithHostAccess",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Abrir stream",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

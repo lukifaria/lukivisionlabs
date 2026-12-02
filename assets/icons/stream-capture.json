@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Stream Capture",
+  "version": "4.4.20",
+  "description": "Detector universal otimizado: HLS/M3U8, DASH, YouTube/Googlevideo, RTMP e mídia direta. YouTube com catálogo de resoluções preservado e URLs frescas por yt-dlp para MP4 e MP3; RTMP com reconexão persistente. Desenvolvida por LukiFaria.",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "downloads",
+    "nativeMessaging",
+    "clipboardRead",
+    "clipboardWrite",
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_title": "Stream Capture",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8qhVFxlT6RSqYYjrnw55+7tHschSg4+nbYc9bRwxioW4XkDWJ8F9FuOTFUhkqvIbeiaoicvGdf28rjDu18jAWBl+Iq9taP0vkYm1m1RiIvf3X5uBWbtG0lyfN8NIkk2LEqVmZuajJxsoqci2HqQssOn3DXtg/29Bo6TgSd0fyu33ZPK1WwVJ8cK2weaDSkfM9uA1YoMGXXhEFgWVV1Nvb6SNiGmlL74IfjY8fLfF7RBgqfQ0p7QkhheIpn7wutyTu4JzInyTXZMXQ0gU2+ebMdCm04G89/Op/hpRC/pEeIJ5jeVVS7t9nvqsTaaWGddMNKzITbztaMaZSIMa7Tnf8QIDAQAB",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "page_hook.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
