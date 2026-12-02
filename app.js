@@ -1,0 +1,3 @@
+// O checkout só é habilitado após configurar o endpoint público da API.
+const API='https://api.SEUDOMINIO.com';
+document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',async()=>{if(API.includes('SEUDOMINIO')){alert('Checkout ainda não configurado. Entre em contato: lukifaria@gmail.com');return;}const email=prompt('Informe seu e-mail para receber a licença:');if(!email)return;try{const r=await fetch(API+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:btn.dataset.plan,email})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Falha ao iniciar pagamento');location.href=d.checkoutUrl;}catch(e){alert(e.message)}}));
