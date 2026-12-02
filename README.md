@@ -1,24 +1,19 @@
-# LukiVision Labs — pacote completo para GitHub Pages
+# LukiVision Labs — site estático
 
-Site completo das extensões independentes criadas por LukiFaria.
+Site preparado para GitHub Pages ou hospedagem estática, sem backend.
 
-## Publicação
-1. Crie um repositório público no GitHub.
-2. Envie o conteúdo desta pasta para a raiz do repositório.
-3. Abra `Settings → Pages`.
-4. Selecione `Deploy from a branch`, branch `main` e pasta `/ (root)`.
-5. Salve e aguarde a publicação.
+- `index.html`: catálogo com 10 extensões.
+- `product.html?id=<slug>`: página individual de cada produto com visão geral, guia passo a passo, permissões, privacidade, solução de problemas, perguntas frequentes e lojas.
+- `products.js`: catálogo e metadados dos produtos; links das lojas abrem buscas oficiais temporárias até o cadastro das URLs permanentes.
+- `assets/products/`: ícones oficiais extraídos dos pacotes das extensões.
+- `support.html`: central de suporte; configure um e-mail ou URL real antes de publicar.
+- `privacy.html` e `terms.html`: páginas legais gerais, que devem ser revisadas conforme os pacotes finais.
+- `store-readiness.html`: checklist e limitações conhecidas para publicação.
 
-O pacote contém página principal, central de downloads, links de doação, ícones, imagens disponíveis, documentação, política de privacidade e termos de uso.
+Novos produtos incluídos:
+- FULL PDF EDITOR — Chrome 1.1.2 / Firefox 1.1.3.
+- FULL IMAGE SAVER — Chrome 1.0.2 / Firefox 1.0.2.
 
-## Estrutura
-- `index.html` — página principal
-- `styles.css` — visual e responsividade
-- `script.js` — interações
-- `downloads/` — arquivos das extensões
-- `assets/` — ícones e imagens disponíveis
-- `docs/` — instalação, privacidade e termos
+As páginas dos dois novos produtos incluem links de doação via Mercado Pago e Stripe, conforme os links já incorporados nos pacotes das extensões.
 
-Antes de publicar em lojas, revise versões, permissões e textos de cada extensão.
-
-Criado por LukiFaria · LukiVision Labs
+Não há links de download direto dos pacotes no site. Os botões encaminham às lojas oficiais.
