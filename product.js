@@ -127,7 +127,7 @@ ${p.checkout?`<section class="tab-panel" role="tabpanel" id="panel-purchase" ari
     if(state)state.textContent='Não foi possível consultar agora. O pedido permanece salvo e a verificação automática continua no servidor.';
    }finally{
     polling=false;
-    if(!terminal&&!pollTimer)pollTimer=setTimeout(async()=>{pollTimer=null;await pollOrder(order);},6000);
+    if(!terminal&&!pollTimer)pollTimer=setTimeout(async()=>{pollTimer=null;await pollOrder(order);},8000);
    }
   };
   if(!configured()){
