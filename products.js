@@ -517,14 +517,14 @@ const PRODUCTS = {
       ["activeTab", "Permite controlar e consultar a aba ativa do MyFarmVille a partir do popup."],
       ["downloads", "Permite exportar os logs de execução solicitados pelo usuário."],
       ["alarms", "Ajuda a recuperar temporizadores quando o navegador limita temporariamente a aba em segundo plano."],
-      ["nativeMessaging", "Conecta ao componente nativo Windows para provar a identidade criptográfica do PC e proteger a chave local com DPAPI."],
+      ["nativeMessaging", "Conecta ao componente nativo Windows para obter a chave pública e assinar desafios; a chave privada ECDSA não exportável permanece no TPM quando disponível ou no Windows CNG Software KSP."],
       ["https://myfarmville.fun/*", "Permite reconhecer a interface do jogo e executar as ações do Supervisor no MyFarmVille."],
       ["Cloudflare Workers API", "Permite criar pedidos, acompanhar a confirmação Solana e validar/ativar/revogar a licença."]
     ],
-    "privacy": "O motor de jogo opera na página do MyFarmVille. Para licenciamento, o servidor recebe a chave de acesso, o identificador público criptográfico do dispositivo, desafios assinados e dados mínimos do pedido (e-mail, ativo, valor e assinatura da transação). A chave privada do dispositivo não é enviada ao servidor. O componente Windows usa CNG e DPAPI; não coleta serial de disco, placa-mãe ou endereço MAC. Os dados de pagamento são verificados na blockchain Solana.",
+    "privacy": "O motor de jogo opera na página do MyFarmVille. Para licenciamento, o servidor recebe a chave de acesso, o identificador público criptográfico do dispositivo, desafios assinados e dados mínimos do pedido (e-mail, ativo, valor e assinatura da transação). A chave privada do dispositivo não é enviada ao servidor. O componente Windows usa uma chave ECDSA P-256 não exportável no TPM quando disponível, com fallback ao Windows CNG Software KSP; não coleta serial de disco, placa-mãe ou endereço MAC. Os dados de pagamento são verificados na blockchain Solana.",
     "limits": [
       "A versão comercial inicial é destinada a Chrome e Edge no Windows; exige instalar o Native Messaging Host.",
-      "É necessária conexão com a internet para validar a licença; o cache de validação dura até cinco minutos.",
+      "É necessária conexão com a internet para validar, ativar ou revogar a licença; o Auto Farmer falha fechado quando não consegue validar.",
       "A licença é de pagamento único de US$ 5 e acesso permanente, com uma ativação simultânea por perfil Windows/PC.",
       "A transferência exige revogar o vínculo no computador atual. Se o PC antigo for perdido ou o perfil Windows for removido, o suporte administrativo precisará fazer a desvinculação após verificar a compra.",
       "A compatibilidade das ações depende da interface, regras, recursos e disponibilidade do próprio MyFarmVille.",
@@ -541,7 +541,7 @@ const PRODUCTS = {
       ["Quanto custa?", "US$ 5,00 em pagamento único, via SOL ou USDC na rede Solana. Não há mensalidade ou renovação."],
       ["Por quanto tempo funciona?", "A licença é permanente e não expira, sujeita à manutenção do produto e às regras de uso."],
       ["Em quantos computadores posso usar?", "Uma ativação simultânea por PC/perfil Windows. Para mudar, revogue o vínculo no computador atual e ative no novo."],
-      ["Como recebo a chave?", "Após a confirmação finalizada do pagamento na Solana, a chave é enviada ao e-mail informado no pedido."],
+      ["Como recebo a chave?", "Após a confirmação finalizada do pagamento na Solana, a chave aparece na página do pedido e é enviada automaticamente ao e-mail quando o remetente transacional estiver configurado."],
       ["A extensão envia minha chave privada ou HWID?", "Não. A chave privada ECDSA não exportável fica no Windows CNG, usando TPM quando disponível e Software KSP como fallback; o servidor recebe apenas a chave pública e assinaturas de desafios. Não coletamos serial de hardware."],
       ["Funciona sem internet?", "A primeira versão precisa de internet para validar a licença e renova a autorização periodicamente."]
     ],
