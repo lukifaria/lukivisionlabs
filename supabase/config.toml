@@ -1,0 +1,8 @@
+[functions.stream-capture-create-order]
+verify_jwt = false
+
+[functions.stream-capture-verify-order]
+verify_jwt = false
+
+[functions.stream-capture-download]
+verify_jwt = false
