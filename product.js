@@ -99,18 +99,21 @@ ${p.checkout?`<section class="tab-panel" role="tabpanel" id="panel-purchase" ari
   };
   let pollTimer=null;
   let polling=false;
+  let terminal=false;
   const pollOrder=async order=>{
    if(polling)return;
    polling=true;
    try{
     const status=await post('/order/status',{orderId:order.orderId,accessToken:order.accessToken});
     if(status.status==='issued'){
+     terminal=true;
      if(pollTimer)clearTimeout(pollTimer);
      showLicense(status,order);
      return;
     }
     const state=result.querySelector('#mfv-payment-state');
     if(status.status==='expired'){
+     terminal=true;
      if(pollTimer)clearTimeout(pollTimer);
      clearOrder();
      if(state)state.textContent='Pedido expirado. Se você pagou dentro do prazo, entre em contato com o suporte e informe o pedido.';
@@ -142,6 +145,7 @@ ${p.checkout?`<section class="tab-panel" role="tabpanel" id="panel-purchase" ari
    ev.preventDefault();
    if(!configured()){result.textContent='Checkout indisponível: servidor ainda não configurado.';return;}
    if(pollTimer){clearTimeout(pollTimer);pollTimer=null;}
+   terminal=false;
    buy.disabled=true;buy.textContent='Criando pedido...';result.textContent='Criando pedido seguro...';
    try{
     const order=await post('/order/create',{email:document.getElementById('mfv-email').value.trim(),asset:document.getElementById('mfv-asset').value});
