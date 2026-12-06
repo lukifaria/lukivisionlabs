@@ -41,36 +41,112 @@ ${p.checkout?`<section class="tab-panel" role="tabpanel" id="panel-purchase" ari
 </section>`:''}
 `;
 
+ 
  if(p.checkout){
   const form=document.getElementById('mfv-checkout-form');
   const result=document.getElementById('mfv-checkout-result');
   const buy=document.getElementById('mfv-buy');
-  let pollHandle=null;
   const config=window.LV_COMMERCE_CONFIG||{};
-  const configured=()=>/^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1$/i.test(String(config.apiBase||''))&&String(config.anonKey||'').length>30&&!String(config.anonKey).includes('SUBSTITUIR');
-  const post=async(name,payload)=>{const r=await fetch(`${config.apiBase}/${name}`,{method:'POST',headers:{'Content-Type':'application/json','apikey':config.anonKey,'Authorization':`Bearer ${config.anonKey}`},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);return d;};
-  const escHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  if(!configured()){buy.disabled=true;result.textContent='Checkout ainda não configurado. Nenhum pagamento será solicitado. A página será ativada após a publicação do backend e a configuração da anon key.';}
+  const apiBase=String(config.apiBase||'').replace(/\/$/,'');
+  const configured=()=>/^https:\/\/myfarmvision-license-api\.[a-z0-9-]+\.workers\.dev\/v1$/i.test(apiBase);
+  const post=async(path,payload)=>{
+   const response=await fetch(apiBase+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'Não foi possível consultar o serviço comercial.');
+   return data;
+  };
+  const savedOrderKey='lv_mfv_pending_order_v1';
+  const saveOrder=o=>{try{localStorage.setItem(savedOrderKey,JSON.stringify(o));}catch{}};
+  const clearOrder=()=>{try{localStorage.removeItem(savedOrderKey);}catch{}};
+  const copy=async(value,button)=>{
+   try{await navigator.clipboard.writeText(value);button.textContent='Copiado';}
+   catch{button.textContent='Copie manualmente';}
+  };
+  const showLicense=(status,order)=>{
+   const key=String(status.licenseKey||'');
+   result.innerHTML=`<div class="checkout-order">
+    <strong>Pagamento confirmado · Pedido ${escHtml(order.orderId)}</strong>
+    <p>Licença permanente MyFarmVision. Uma ativação simultânea por PC.</p>
+    <label for="mfv-issued-key">Sua chave de acesso</label>
+    <input id="mfv-issued-key" readonly value="${escHtml(key)}" style="width:100%;padding:13px;background:#11110f;color:var(--text);border:1px solid var(--line);border-radius:8px">
+    <div class="admin-row" style="margin-top:12px">
+     <button type="button" class="btn btn-primary" id="mfv-copy-key">Copiar chave</button>
+     <button type="button" class="btn btn-ghost" id="mfv-save-key">Salvar chave .txt</button>
+    </div>
+    <p class="muted">${status.emailStatus==='sent'?'Também enviamos a chave ao e-mail informado.':'A chave já está disponível nesta página. O envio de e-mail será repetido automaticamente quando o serviço estiver configurado.'}</p>
+    <p class="muted">Guarde a chave. Para mudar de computador, revogue o vínculo no PC atual antes de ativar no novo.</p>
+   </div>`;
+   document.getElementById('mfv-copy-key').addEventListener('click',e=>copy(key,e.currentTarget));
+   document.getElementById('mfv-save-key').addEventListener('click',()=>{
+    const blob=new Blob([`MyFarmVision PRO — licença permanente\nPedido: ${order.orderId}\nChave: ${key}\n\nGuarde este arquivo em local seguro.\n`],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MyFarmVision-Licenca.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   });
+   buy.disabled=false;
+   buy.textContent='Comprar outra licença';
+  };
+  const renderOrder=order=>{
+   result.innerHTML=`<div class="checkout-order">
+    <strong>Pedido ${escHtml(order.orderId)}</strong>
+    <p>Envie <b>${escHtml(order.amount)} ${escHtml(order.asset)}</b> para a carteira Solana abaixo.</p>
+    <a class="btn btn-primary" href="${escHtml(order.paymentUri)}">Abrir carteira Solana ↗</a>
+    <div class="checkout-copy"><span>Carteira: ${escHtml(order.wallet)}</span><button type="button" data-copy="${escHtml(order.wallet)}">Copiar carteira</button></div>
+    <div class="checkout-copy"><span>Referência: ${escHtml(order.reference)}</span><button type="button" data-copy="${escHtml(order.reference)}">Copiar referência</button></div>
+    <div class="checkout-copy"><span>Link de pagamento Solana Pay</span><button type="button" data-copy="${escHtml(order.paymentUri)}">Copiar link</button></div>
+    <p class="muted">Cotação/pedido válido até ${new Date(order.expiresAt).toLocaleTimeString('pt-BR')} · rede Solana Mainnet.</p>
+    <div id="mfv-payment-state" class="checkout-result" aria-live="polite">Aguardando confirmação automática na blockchain...</div>
+   </div>`;
+   result.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',()=>copy(button.dataset.copy,button)));
+  };
+  let pollTimer=null;
+  let polling=false;
+  const pollOrder=async order=>{
+   if(polling)return;
+   polling=true;
+   try{
+    const status=await post('/order/status',{orderId:order.orderId,accessToken:order.accessToken});
+    if(status.status==='issued'){
+     if(pollTimer)clearTimeout(pollTimer);
+     showLicense(status,order);
+     return;
+    }
+    const state=result.querySelector('#mfv-payment-state');
+    if(status.status==='expired'){
+     if(pollTimer)clearTimeout(pollTimer);
+     clearOrder();
+     if(state)state.textContent='Pedido expirado. Se você pagou dentro do prazo, entre em contato com o suporte e informe o pedido.';
+     buy.disabled=false;
+     buy.textContent='Criar novo pedido';
+     return;
+    }
+    if(state)state.textContent='Pagamento ainda não localizado. O sistema está verificando automaticamente a Solana; não envie novamente.';
+   }catch(error){
+    const state=result.querySelector('#mfv-payment-state');
+    if(state)state.textContent='Não foi possível consultar agora. O pedido permanece salvo e a verificação automática continua no servidor.';
+   }finally{
+    polling=false;
+    if(!pollTimer)pollTimer=setTimeout(async()=>{pollTimer=null;await pollOrder(order);},6000);
+   }
+  };
+  if(!configured()){
+   buy.disabled=true;
+   result.textContent='Checkout temporariamente indisponível. A LukiVision está finalizando a conexão segura com o servidor de pagamentos.';
+  }else{
+   try{
+    const saved=JSON.parse(localStorage.getItem(savedOrderKey)||'null');
+    if(saved?.orderId&&saved?.accessToken&&Number(saved.expiresAt||0)+600000>Date.now()){
+     buy.disabled=true;buy.textContent='Pedido em andamento';renderOrder(saved);void pollOrder(saved);
+    }else if(saved)clearOrder();
+   }catch{}
+  }
   form.addEventListener('submit',async ev=>{
    ev.preventDefault();
-   if(!configured()){result.textContent='Checkout indisponível: backend Supabase ainda não configurado.';return;}
-   if(pollHandle)clearInterval(pollHandle);
-   buy.disabled=true;result.textContent='Criando pedido seguro...';
+   if(!configured()){result.textContent='Checkout indisponível: servidor ainda não configurado.';return;}
+   if(pollTimer){clearTimeout(pollTimer);pollTimer=null;}
+   buy.disabled=true;buy.textContent='Criando pedido...';result.textContent='Criando pedido seguro...';
    try{
-    const order=await post('create-order',{email:document.getElementById('mfv-email').value.trim(),asset:document.getElementById('mfv-asset').value});
-    result.innerHTML=`<div class="checkout-order"><strong>Pedido ${escHtml(order.orderRef)}</strong><p>Envie <b>${escHtml(order.amount)} ${escHtml(order.asset)}</b> para a carteira indicada.</p><a class="btn btn-primary" href="${escHtml(order.paymentUri)}">Abrir carteira Solana ↗</a><div class="checkout-copy"><span>Carteira: ${escHtml(order.wallet)}</span><button type="button" data-copy="${escHtml(order.wallet)}">Copiar carteira</button></div><div class="checkout-copy"><span>Referência: ${escHtml(order.reference)}</span><button type="button" data-copy="${escHtml(order.reference)}">Copiar referência</button></div><p class="muted">A cotação expira em ${new Date(order.expiresAt).toLocaleTimeString()} · aguarde a confirmação finalizada.</p><div id="mfv-payment-state" class="checkout-result">Aguardando pagamento...</div></div>`;
-    result.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>navigator.clipboard.writeText(btn.dataset.copy).then(()=>btn.textContent='Copiado').catch(()=>btn.textContent='Copie manualmente')));
-    const state=result.querySelector('#mfv-payment-state');
-    pollHandle=setInterval(async()=>{
-     try{
-      const status=await post('check-order',{orderId:order.orderId});
-      if(status.status==='issued'){clearInterval(pollHandle);state.textContent=`Pagamento confirmado. A chave permanente foi enviada para ${order.email||document.getElementById('mfv-email').value}.`;buy.disabled=false;}
-      else if(status.status==='email_pending'){clearInterval(pollHandle);state.textContent='Pagamento confirmado. O envio do e-mail está pendente; o suporte poderá reenviar a chave.';buy.disabled=false;}
-      else if(status.status==='expired'){clearInterval(pollHandle);state.textContent='Cotação expirada. Crie um novo pedido; se já pagou, contate o suporte com o comprovante da carteira.';buy.disabled=false;}
-      else state.textContent='Aguardando transação finalizada na Solana...';
-     }catch(err){state.textContent='Não foi possível consultar o pedido agora. O pedido continua válido; atualize a página e contate o suporte se necessário.';}
-    },8000);
-   }catch(err){result.textContent=err.message;buy.disabled=false;}
+    const order=await post('/order/create',{email:document.getElementById('mfv-email').value.trim(),asset:document.getElementById('mfv-asset').value});
+    saveOrder(order);renderOrder(order);buy.disabled=true;buy.textContent='Pedido em andamento';void pollOrder(order);
+   }catch(error){result.textContent=error.message;buy.disabled=false;buy.textContent='Criar pedido de pagamento';}
   });
  }
 
