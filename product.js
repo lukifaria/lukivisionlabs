@@ -69,7 +69,7 @@ ${p.checkout?`<section class="tab-panel" role="tabpanel" id="panel-purchase" ari
     <p>Licença permanente MyFarmVision. Uma ativação simultânea por PC.</p>
     <label for="mfv-issued-key">Sua chave de acesso</label>
     <input id="mfv-issued-key" readonly value="${escHtml(key)}" style="width:100%;padding:13px;background:#11110f;color:var(--text);border:1px solid var(--line);border-radius:8px">
-    <div class="admin-row" style="margin-top:12px">
+    <div class="store-actions" style="margin-top:12px">
      <button type="button" class="btn btn-primary" id="mfv-copy-key">Copiar chave</button>
      <button type="button" class="btn btn-ghost" id="mfv-save-key">Salvar chave .txt</button>
     </div>
@@ -124,7 +124,7 @@ ${p.checkout?`<section class="tab-panel" role="tabpanel" id="panel-purchase" ari
     if(state)state.textContent='Não foi possível consultar agora. O pedido permanece salvo e a verificação automática continua no servidor.';
    }finally{
     polling=false;
-    if(!pollTimer)pollTimer=setTimeout(async()=>{pollTimer=null;await pollOrder(order);},6000);
+    if(!terminal&&!pollTimer)pollTimer=setTimeout(async()=>{pollTimer=null;await pollOrder(order);},6000);
    }
   };
   if(!configured()){
