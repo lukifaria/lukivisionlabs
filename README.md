@@ -17,3 +17,9 @@ Novos produtos incluídos:
 As páginas dos dois novos produtos incluem links de doação via Mercado Pago e Stripe, conforme os links já incorporados nos pacotes das extensões.
 
 Não há links de download direto dos pacotes no site. Os botões encaminham às lojas oficiais.
+
+
+## MyFarmVision Commercial
+- Produto de venda direta no site: US$ 5,00 em SOL ou USDC na Solana Mainnet.
+- Pagamento único, acesso permanente e uma ativação simultânea por PC.
+- Checkout depende de configuração Supabase e verificação on-chain; consulte o kit comercial e não publique segredos no repositório.

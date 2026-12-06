@@ -494,6 +494,63 @@ const PRODUCTS = {
     "donation": true,
     "storeRisk": "A permissão <all_urls> e o content script em todas as páginas precisam ser justificados pela função central de localizar imagens em diferentes sites. A listagem deve explicar quais elementos e atributos são examinados e deixar claro que a extensão não contorna login, proteção ou restrições de acesso."
   },
+
+  "myfarmvision": {
+    "name": "MyFarmVision",
+    "version": "0.11.1",
+    "versionLabel": "Commercial 0.11.1",
+    "category": "Automação · Agricultura",
+    "badge": "Auto Farmer",
+    "image": "assets/products/myfarmvision.svg",
+    "summary": "Supervisor automático para cuidar das plantações, missões, animais e árvores frutíferas em todas as ilhas do MyFarmVille.",
+    "what": "O MyFarmVision utiliza um Supervisor que reconhece as tarefas disponíveis no jogo, lê missões e inventário, planeja o trabalho entre ilhas e executa ações agrícolas e de cuidado. O trabalhador realiza arar, plantar, regar, colher, alimentar animais, coletar produtos e colher frutas de árvores quando o jogo oferece as ações e os recursos necessários. A versão comercial adiciona ativação por chave, vínculo criptográfico a um perfil de PC Windows e revogação controlada para transferência.",
+    "use": [
+      "Baixe o pacote completo pelo site LukiVision Labs e extraia em uma pasta permanente.",
+      "Execute o instalador do componente nativo Windows incluído no pacote.",
+      "Carregue a extensão no Chrome ou Edge e abra https://myfarmville.fun/play.",
+      "Abra o menu MyFarmVision, informe a chave recebida por e-mail e clique em Ativar.",
+      "Após a ativação, abra o painel do Supervisor, confira o estado reconhecido e ligue o Auto Farmer.",
+      "Para trocar de computador, use Revogar vínculo deste PC no menu da extensão antes de ativar a mesma chave no novo PC."
+    ],
+    "permissions": [
+      ["storage", "Guarda preferências, estado de execução e a chave de licença protegida localmente."],
+      ["activeTab", "Permite controlar e consultar a aba ativa do MyFarmVille a partir do popup."],
+      ["downloads", "Permite exportar os logs de execução solicitados pelo usuário."],
+      ["alarms", "Ajuda a recuperar temporizadores quando o navegador limita temporariamente a aba em segundo plano."],
+      ["nativeMessaging", "Conecta ao componente nativo Windows para obter a chave pública e assinar desafios; a chave privada ECDSA não exportável permanece no TPM quando disponível ou no Windows CNG Software KSP."],
+      ["https://myfarmville.fun/*", "Permite reconhecer a interface do jogo e executar as ações do Supervisor no MyFarmVille."],
+      ["Cloudflare Workers API", "Permite criar pedidos, acompanhar a confirmação Solana e validar/ativar/revogar a licença."]
+    ],
+    "privacy": "O motor de jogo opera na página do MyFarmVille. Para licenciamento, o servidor recebe a chave de acesso, o identificador público criptográfico do dispositivo, desafios assinados e dados mínimos do pedido (e-mail, ativo, valor e assinatura da transação). A chave privada do dispositivo não é enviada ao servidor. O componente Windows usa uma chave ECDSA P-256 não exportável no TPM quando disponível, com fallback ao Windows CNG Software KSP; não coleta serial de disco, placa-mãe ou endereço MAC. Os dados de pagamento são verificados na blockchain Solana.",
+    "limits": [
+      "A versão comercial inicial é destinada a Chrome e Edge no Windows; exige instalar o Native Messaging Host.",
+      "É necessária conexão com a internet para validar, ativar ou revogar a licença; o Auto Farmer falha fechado quando não consegue validar.",
+      "A licença é de pagamento único de US$ 5 e acesso permanente, com uma ativação simultânea por perfil Windows/PC.",
+      "A transferência exige revogar o vínculo no computador atual. Se o PC antigo for perdido ou o perfil Windows for removido, o suporte administrativo precisará fazer a desvinculação após verificar a compra.",
+      "A compatibilidade das ações depende da interface, regras, recursos e disponibilidade do próprio MyFarmVille.",
+      "Ofuscação dificulta leitura casual, mas não impede absolutamente inspeção ou modificação local do JavaScript."
+    ],
+    "trouble": [
+      "Se o popup informar que o componente nativo não está disponível, execute INSTALL_NATIVE_HOST.ps1 e reinicie o navegador.",
+      "Se a chave não ativar, confira a digitação e a conexão com o servidor de licenças.",
+      "Se a licença indicar outro PC, revogue o vínculo no computador anteriormente ativado.",
+      "Se o Auto Farmer não ligar, confira primeiro o status da licença e depois a conexão do motor com myfarmville.fun/play.",
+      "Se o jogo mudar a interface, baixe o log completo e envie ao suporte."
+    ],
+    "faq": [
+      ["Quanto custa?", "US$ 5,00 em pagamento único, via SOL ou USDC na rede Solana. Não há mensalidade ou renovação."],
+      ["Por quanto tempo funciona?", "A licença é permanente e não expira, sujeita à manutenção do produto e às regras de uso."],
+      ["Em quantos computadores posso usar?", "Uma ativação simultânea por PC/perfil Windows. Para mudar, revogue o vínculo no computador atual e ative no novo."],
+      ["Como recebo a chave?", "Após a confirmação finalizada do pagamento na Solana, a chave aparece na página do pedido e é enviada automaticamente ao e-mail quando o remetente transacional estiver configurado."],
+      ["A extensão envia minha chave privada ou HWID?", "Não. A chave privada ECDSA não exportável fica no Windows CNG, usando TPM quando disponível e Software KSP como fallback; o servidor recebe apenas a chave pública e assinaturas de desafios. Não coletamos serial de hardware."],
+      ["Funciona sem internet?", "A primeira versão precisa de internet para validar a licença e renova a autorização periodicamente."]
+    ],
+    "donation": false,
+    "checkout": true,
+    "priceUsd": 5,
+    "paymentAssets": ["SOL", "USDC"],
+    "wallet": "GKKaA6o3riE67Bk9RsegenEW6TdjcTLQ5NZXbuCqVRCF"
+  },
 };
 
 function storeSearchUrls(product){
