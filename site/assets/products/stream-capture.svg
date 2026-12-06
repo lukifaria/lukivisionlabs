@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Stream Capture</title>
+  <desc id="desc">Ícone dourado de captura de mídia</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d6a2"/><stop offset="1" stop-color="#b58a4d"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#29251e"/><stop offset="1" stop-color="#151512"/></linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="42" fill="url(#bg)" stroke="#66553a" stroke-width="3"/>
+  <rect x="39" y="52" width="178" height="132" rx="16" fill="#191916" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M105 91v54l48-27z" fill="url(#gold)"/>
+  <path d="M91 209h74" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="9"/>
+  <path d="M128 188v18" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="9"/>
+  <circle cx="197" cy="66" r="13" fill="#d96552" stroke="#241c16" stroke-width="5"/>
+</svg>
